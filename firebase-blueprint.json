@@ -1,0 +1,65 @@
+{
+  "entities": {
+    "Car": {
+      "title": "Car",
+      "description": "Car inventory item",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "description": "Name of the car" },
+        "brand": { "type": "string", "description": "Brand of the car" },
+        "price": { "type": "number", "description": "Price in IDR" },
+        "image": { "type": "string", "description": "Image URL" },
+        "description": { "type": "string", "description": "Detailed description" },
+        "features": { "type": "array", "items": { "type": "string" } },
+        "specs": {
+          "type": "object",
+          "properties": {
+            "engine": { "type": "string" },
+            "power": { "type": "string" },
+            "transmission": { "type": "string" },
+            "fuelType": { "type": "string" }
+          }
+        }
+      },
+      "required": ["name", "brand", "price", "image"]
+    },
+    "BlogPost": {
+      "title": "BlogPost",
+      "description": "Blog post for tips and guides",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string" },
+        "content": { "type": "string" },
+        "author": { "type": "string" },
+        "date": { "type": "string" },
+        "image": { "type": "string" },
+        "category": { "type": "string" }
+      },
+      "required": ["title", "content", "author", "date"]
+    },
+    "User": {
+      "title": "User",
+      "description": "User profile and role",
+      "type": "object",
+      "properties": {
+        "email": { "type": "string" },
+        "role": { "type": "string", "enum": ["admin", "customer"] }
+      },
+      "required": ["email", "role"]
+    }
+  },
+  "firestore": {
+    "/cars/{carId}": {
+      "schema": "Car",
+      "description": "Collection of cars in the showroom"
+    },
+    "/blogPosts/{postId}": {
+      "schema": "BlogPost",
+      "description": "Collection of blog posts"
+    },
+    "/users/{userId}": {
+      "schema": "User",
+      "description": "User profile data"
+    }
+  }
+}
